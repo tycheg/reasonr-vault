@@ -25,7 +25,7 @@ test-race:
 	$(GO) test -race ./...
 
 vault-up:
-	docker run -d --name reasonr-vault -p 18200:8200 -e VAULT_DEV_ROOT_TOKEN_ID=root -e SKIP_SETCAP=true hashicorp/vault:1.17 server -dev
+	docker run -d --name reasonr-vault -p 18200:8200 -e VAULT_DEV_ROOT_TOKEN_ID=root -e SKIP_SETCAP=true hashicorp/vault:2.2 server -dev
 	until curl -sf http://localhost:18200/v1/sys/health >/dev/null; do sleep 1; done
 
 vault-down:

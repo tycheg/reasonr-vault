@@ -2,7 +2,7 @@
 
 ```bash
 go test ./...                                                     # the settings
-docker run -d --name reasonr-vault -p 18200:8200 -e VAULT_DEV_ROOT_TOKEN_ID=root -e SKIP_SETCAP=true hashicorp/vault:1.17 server -dev
+docker run -d --name reasonr-vault -p 18200:8200 -e VAULT_DEV_ROOT_TOKEN_ID=root -e SKIP_SETCAP=true hashicorp/vault:2.2 server -dev
 REASONR_TEST_VAULT=http://localhost:18200 go test ./...           # on a live Vault (the token is root)
 ```
 
